@@ -1,38 +1,45 @@
 # Custom FastMCP Servers
 
-A collection of custom Model Context Protocol (MCP) servers built with Python (`FastMCP`) to integrate various self-hosted media and personal services with AI agents (such as Hermes Agent).
+A collection of custom Model Context Protocol (MCP) servers built with Python (`FastMCP`) to integrate various self-hosted media and personal services with AI agents.
 
-## Included Servers
+## Included Servers & Functionality
 
-1. **Radarr** (`radarr_mcp.py`) - Manage and search movies.
-2. **Sonarr** (`sonarr_mcp.py`) - Manage TV series and calendar.
-3.- **Prowlarr** (`prowlarr_mcp.py`) - Full indexer management (CRUD, bulk ops, test, actions), indexer proxy management, tag management, download client management, search, and commands.
-4. **Seerr / Overseerr** (`seerr_mcp.py`) - Media requests and search (includes `seerr_request_movie`).
-5. **Jellyfin** (`jellyfin_mcp.py`) - Jellyfin library search and metadata.
-6. **qBittorrent** (`qbittorrent_mcp.py`) - Active torrents monitoring.
-7. **Gramps Web** (`gramps_mcp_server.py`) - Genealogy records and search.
-8. **DidUP** (`didup_mcp.py`) - Read-only access to the Italian school electronic grade book (Argo Famiglia): grades, absences, schedule, announcements.
+Each server implements a robust set of tools matching their respective APIs (Radarr/Sonarr/Prowlarr v3, qBittorrent WebAPI v2, etc.).
 
-## Requirements
+### 1. Radarr (`radarr_mcp.py`)
+- **Movies**: List, add, update, delete, get details, get files.
+- **Search**: TMDB/IMDB lookup, title parsing.
+- **Queue/Command**: Get queue, remove from queue, run system commands (backfill, rescan).
+- **Config**: Quality profiles, indexers, root folders, tags, languages.
 
-- Python 3.10+
-- `mcp` (FastMCP)
-- `httpx`
+### 2. Sonarr (`sonarr_mcp.py`)
+- **Series**: List, add, get details.
+- **Episodes**: Get episodes per series, get calendar (start/end date).
+- **Queue/Command**: Get queue, list/run commands.
+- **Config**: Root folders, quality profiles.
 
-Install dependencies:
-```bash
-pip install mcp httpx
-```
+### 3. Prowlarr (`prowlarr_mcp.py`)
+- **Indexers**: Full listing, searching, testing, configuration.
+- **Applications**: List connected apps (Sonarr/Radarr/etc).
+- **History/Command**: List history, run system commands.
+
+### 4. Seerr / Overseerr (`seerr_mcp.py`)
+- **Discovery**: Trending movies/TV, upcoming releases.
+- **Management**: List/add/update requests, watchlist, blocklist, issues.
+- **Metadata**: Details for people, movies, TV shows, genres, networks.
+
+### 5. Jellyfin (`jellyfin_mcp.py`)
+- **Search/Browse**: Recursive library search, get latest items, get item metadata.
+- **System**: Server info (with public fallback), list users.
+
+### 6. qBittorrent (`qbittorrent_mcp.py`)
+- **Transfer**: Global transfer stats.
+- **Torrents**: List, pause, resume, delete, add (via URL/Magnet).
+- **Auth**: Automatic session management.
+
+### 7. Gramps Web (`gramps_mcp_server.py`)
+- **Records**: Search people, get person details, list/get families, search places.
+- **Bookmarks**: Manage and search bookmarks.
 
 ## Configuration
-
-Each server relies on environment variables for URL and API keys/credentials:
-
-- **Radarr**: `RADARR_URL`, `RADARR_API_KEY`
-- **Sonarr**: `SONARR_URL`, `SONARR_API_KEY`
-- **Prowlarr**: `PROWLARR_URL`, `PROWLARR_API_KEY`
-- **Seerr**: `SEERR_URL`, `SEERR_API_KEY`
-- **Jellyfin**: `JELLYFIN_URL`, `JELLYFIN_API_KEY`
-- **qBittorrent**: `QBIT_URL`
-- **Gramps**: `GRAMPS_WEB_URL`, `GRAMPS_WEB_USERNAME`, `GRAMPS_WEB_PASSWORD`
-- **DidUP**: `DIDUP_SCUOLA` (codice scuola), `DIDUP_USER`, `DIDUP_PASS`
+Each server is configured in `~/.hermes/config.yaml` using environment variables (URLs and API Keys).
