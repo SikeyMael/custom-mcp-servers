@@ -63,7 +63,7 @@ def list_families() -> list:
     return data if isinstance(data, list) else []
 
 @mcp.tool()
-def get_family(family_id: str) -> dg := dict:
+def get_family(family_id: str) -> dict:
     """Get detailed information about a family by ID/handle."""
     return api_get(f"/api/families/{family_id}")
 
