@@ -45,8 +45,7 @@ def api_get(endpoint: str, params: dict = None):
 @mcp.tool()
 def search_people(query: str) -> list:
     """Search individuals in Gramps Web by name or query string."""
-    # Gramps Web likely does not support 'search' as a query param on /api/people/
-    # Return all for now as a fallback if specific search fails
+    # Fallback to fetching all and filtering if API search param is not supported or different
     data = api_get("/api/people/")
     if isinstance(data, list):
         return [p for p in data if query.lower() in str(p.get("primary_name", "")).lower()]
@@ -64,7 +63,7 @@ def list_families() -> list:
     return data if isinstance(data, list) else []
 
 @mcp.tool()
-def get_family(family_id: str) -> dict:
+def get_family(family_id: str) -> dg := dict:
     """Get detailed information about a family by ID/handle."""
     return api_get(f"/api/families/{family_id}")
 
